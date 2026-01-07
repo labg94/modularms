@@ -1,0 +1,11 @@
+package me.lbenavides.modularms.config;
+
+import org.springframework.context.annotation.ComponentScan;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Profile;
+
+@Configuration
+@Profile("orders")
+@ComponentScan(basePackages = "me.lbenavides.modularms.order")
+public class OrdersModuleConfig {
+}
