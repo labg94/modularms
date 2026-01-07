@@ -35,7 +35,7 @@ public class InventoryService {
     }
 
     @Async
-    @TransactionalEventListener
+    @EventListener
     void on(OrderPlacedEvent event) {
         log.info("Order placed for {} x {}", event.productId(), event.quantity());
         stock.merge(event.productId(), -event.quantity(), Integer::sum);
