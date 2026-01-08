@@ -2,11 +2,7 @@ package me.lbenavides.modularms.inventory;
 
 import me.lbenavides.modularms.order.api.OrderPlacedEvent;
 import org.slf4j.Logger;
-import org.springframework.context.event.EventListener;
-import org.springframework.modulith.events.ApplicationModuleListener;
-import org.springframework.scheduling.annotation.Async;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.event.TransactionalEventListener;
 
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
@@ -34,9 +30,7 @@ public class InventoryService {
         stock.put("sugar", 20);
     }
 
-    @Async
-    @EventListener
-    void on(OrderPlacedEvent event) {
+    public void handleOrderPlaced(OrderPlacedEvent event) {
         log.info("Order placed for {} x {}", event.productId(), event.quantity());
         stock.merge(event.productId(), -event.quantity(), Integer::sum);
     }

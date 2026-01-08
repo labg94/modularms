@@ -1,19 +1,19 @@
 package me.lbenavides.modularms.order;
 
+import me.lbenavides.modularms.order.api.OrderEventPublisher;
 import me.lbenavides.modularms.order.api.OrderPlacedEvent;
-import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.stereotype.Service;
 
 @Service
 public class OrderService {
 
-    private final ApplicationEventPublisher events;
+    private final OrderEventPublisher events;
 
-    public OrderService(ApplicationEventPublisher events) {
+    public OrderService(OrderEventPublisher events) {
         this.events = events;
     }
 
     public void placeOrder(String productId, int quantity) {
-        events.publishEvent(new OrderPlacedEvent(productId, quantity));
+        events.publishOrderPlaced(new OrderPlacedEvent(productId, quantity));
     }
 }
