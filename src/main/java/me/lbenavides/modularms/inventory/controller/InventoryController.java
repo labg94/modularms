@@ -1,29 +1,34 @@
-package me.lbenavides.modularms.inventory;
+package me.lbenavides.modularms.inventory.controller;
 
+import me.lbenavides.modularms.inventory.service.InventoryService;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.ResponseStatus;
 import org.springframework.web.bind.annotation.RestController;
+
+import java.util.Map;
 
 @RestController
 @RequestMapping("/inventory")
-public class InventoryController {
+class InventoryController {
 
     private final InventoryService inventoryService;
 
-    public InventoryController(InventoryService inventoryService) {
+    InventoryController(InventoryService inventoryService) {
         this.inventoryService = inventoryService;
     }
 
     @GetMapping
-    public ResponseEntity<?> all() {
-        return ResponseEntity.ok(inventoryService.getAll());
+    Map<String,Integer> all() {
+        return inventoryService.getAll();
     }
 
     @PostMapping("/reset")
-    public ResponseEntity<?> reset() {
+    @ResponseStatus(HttpStatus.ACCEPTED)
+    void reset() {
         inventoryService.reset();
-        return ResponseEntity.accepted().build();
     }
 }

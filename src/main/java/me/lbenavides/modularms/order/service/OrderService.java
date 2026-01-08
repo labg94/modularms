@@ -1,4 +1,4 @@
-package me.lbenavides.modularms.order;
+package me.lbenavides.modularms.order.service;
 
 import me.lbenavides.modularms.order.api.OrderEventPublisher;
 import me.lbenavides.modularms.order.api.OrderPlacedEvent;

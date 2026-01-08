@@ -1,11 +1,11 @@
-package me.lbenavides.modularms.inventory;
+package me.lbenavides.modularms.inventory.listener;
 
+import me.lbenavides.modularms.inventory.service.InventoryService;
 import me.lbenavides.modularms.order.api.OrderPlacedEvent;
 import org.slf4j.Logger;
 import org.springframework.amqp.rabbit.annotation.RabbitListener;
 import org.springframework.messaging.handler.annotation.Payload;
 import org.springframework.stereotype.Component;
-import java.util.Map;
 
 /**
  * Primary adapter for the Inventory module that listens to order events from RabbitMQ

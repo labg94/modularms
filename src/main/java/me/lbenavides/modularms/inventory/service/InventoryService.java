@@ -1,4 +1,4 @@
-package me.lbenavides.modularms.inventory;
+package me.lbenavides.modularms.inventory.service;
 
 import me.lbenavides.modularms.order.api.OrderPlacedEvent;
 import org.slf4j.Logger;

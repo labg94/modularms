@@ -1,12 +1,10 @@
-package me.lbenavides.modularms.order;
+package me.lbenavides.modularms.order.publisher;
 
 import me.lbenavides.modularms.config.RabbitMQConfig;
 import me.lbenavides.modularms.order.api.OrderEventPublisher;
 import me.lbenavides.modularms.order.api.OrderPlacedEvent;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.stereotype.Component;
-import java.util.HashMap;
-import java.util.Map;
 
 @Component
 class RabbitOrderEventPublisher implements OrderEventPublisher {

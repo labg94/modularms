@@ -1,5 +1,6 @@
-package me.lbenavides.modularms.order;
+package me.lbenavides.modularms.order.controller;
 
+import me.lbenavides.modularms.order.service.OrderService;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -7,16 +8,16 @@ record OrderRequest(String productId, Integer quantity) {}
 
 @RestController
 @RequestMapping("/orders")
-public class OrderController {
+class OrderController {
 
     private final OrderService orderService;
 
-    public OrderController(OrderService orderService) {
+    OrderController(OrderService orderService) {
         this.orderService = orderService;
     }
 
     @PostMapping
-    public ResponseEntity<?> place(@RequestBody OrderRequest request) {
+    ResponseEntity<?> place(@RequestBody OrderRequest request) {
         if (request.productId() == null || request.productId().isBlank()) {
             return ResponseEntity.badRequest().body("productId is required");
         }
